@@ -205,6 +205,32 @@
   .stone-chapters[data-staged] .stone-chapter:nth-child(2) .stone-copy { grid-row: 2; }
   .stone-chapters[data-staged] .stone-chapter:nth-child(3) .stone-copy { grid-row: 3; }
 }
+/* A ação fixa do cabeçalho acompanha a leitura sem cobrir as fotografias. */
+body[data-reading-stone] .whatsapp-fab { visibility: hidden; }
+.hero-work figcaption a span, .stone-cta span {
+  position: relative;
+  display: inline-block;
+  width: .8rem;
+  height: .8rem;
+  font-size: 0;
+}
+.hero-work figcaption a span::before, .stone-cta span::before {
+  content: "";
+  position: absolute;
+  inset: .12rem .09rem .16rem .22rem;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+}
+.hero-work figcaption a span::after, .stone-cta span::after {
+  content: "";
+  position: absolute;
+  top: .14rem;
+  right: .10rem;
+  width: .74rem;
+  border-top: 1.5px solid;
+  transform: rotate(-45deg);
+  transform-origin: right center;
+}
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .hero-work a span, .stone-cta span { transition: transform .18s ease; }
   .hero-work a:hover span, .stone-cta:hover span { transform: translate(2px, -2px); }

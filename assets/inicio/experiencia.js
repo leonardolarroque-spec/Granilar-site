@@ -44,6 +44,12 @@
     });
   });
 
+  const story = document.querySelector('.stone-story');
+  const storyObserver = new IntersectionObserver(([entry]) => {
+    document.body.toggleAttribute('data-reading-stone', entry.isIntersecting);
+  });
+  storyObserver.observe(story);
+
   const bar = document.querySelector('.gs-mobile-leadbar');
   const heroActions = document.querySelector('.hero-ctas');
   const quoteButton = document.querySelector('#granilar-quote button[type="submit"]');
