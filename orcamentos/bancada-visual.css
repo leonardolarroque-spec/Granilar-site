@@ -1,0 +1,32 @@
+.gbv { margin: 1rem 0; min-width: 0; border-block: 1px solid #ded9d2; color: #303735; }
+.gbv > summary, .gbv-extras > summary { cursor: pointer; padding: .8rem 0; font-weight: 680; }
+.gbv > summary small { margin-inline-start: .65rem; color: #62605c; font-weight: 500; }
+.gbv-body { padding: 0 0 .8rem; }
+.gbv [hidden] { display: none !important; }
+.gbv-editor { display: grid; gap: .85rem; }
+.gbv-editor fieldset { margin: 0; border: 0; padding: 0; min-width: 0; }
+.gbv-editor legend { padding: 0; font-weight: 700; }
+.gbv-editor p { margin: .25rem 0; line-height: 1.45; }
+.gbv-editor p:empty { display: none; }
+.gbv-grid, .gbv-amounts { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap: .6rem; }
+.gbv-grid label, .gbv-angle { display: grid; gap: .3rem; min-width: 0; font-size: .85rem; }
+.gbv-grid input, .gbv-grid select, .gbv-angle input { color: #263330; width: 100%; box-sizing: border-box; min-width: 0; font-size: 1rem; }
+.gbv-grid input, .gbv-grid select { padding: .65rem; border: 1px solid #a8aaa5; border-radius: .4rem; background: white; }
+.gbv-grid input[aria-invalid=true] { outline: 2px solid #a33142; }
+.gbv-edges, .gbv-views { display: flex; flex-wrap: wrap; gap: .4rem; margin: .35rem 0; }
+.gbv-edges label { display: inline-flex; align-items: center; width: auto; min-height: 42px; gap: .3rem; padding: 0 .45rem; }
+.gbv-edges input[type=checkbox] { width: 1.05rem; height: 1.05rem; min-height: 0; margin: 0; accent-color: #922e3d; }
+.gbv-view { padding: .65rem; border: 1px solid #ded9d2; border-radius: .65rem; background: #f8f7f4; }
+.gbv-view .gbv-views button[aria-pressed=true] { color: #fff; background: #792637; border-color: #792637; }
+.gbv button { width: fit-content; max-width: 100%; min-height: 42px; white-space: normal; text-align: left; }
+.gbv-drawing { min-width: 0; overflow-wrap: anywhere; }
+.gbv-diagram { display: block; width: 100%; max-width: 580px; margin: 0 auto; height: auto; }
+.gbv-legend, .gbv-feedback { color: #4d554e; font-size: .82rem; }
+.gbv-issue { color: #862338; font-weight: 650; }
+.gbv-amounts { margin: 0; padding: .65rem 0; border-block: 1px solid #ded9d2; }
+.gbv-amounts dt { font-size: .82rem; color: #48534a; }
+.gbv-amounts dd { margin: .15rem 0 0; font-weight: 750; }
+.gbv-print { display: block; break-inside: avoid; margin: .5rem 0; color: #252d29; }
+.gbv-print figcaption { font-size: 1rem; }
+.gbv-print .gbv-diagram { max-width: 360px; }
+.gbv-print p { margin: .2rem 0; font-size: .8rem; }

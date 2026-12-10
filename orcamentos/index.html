@@ -125,7 +125,12 @@ td button{padding:7px 12px;min-height:34px}
 }
 </style><link rel="stylesheet" href="./interface-v6.css?v=20261117b"><link rel="stylesheet" href="./interface-v7.css?v=20261117a">
 <link rel="stylesheet" href="./inteligencia-v1.css?v=20261118a"><link rel="stylesheet" href="./analytics-ga4-v1.css?v=20261118a">
-<link rel="stylesheet" href="./design-review.css?v=20261118r1"><link rel="stylesheet" href="./mobile-pipeline.css?v=20261121permissoes"><link rel="stylesheet" href="./clientes-v2.css?v=20261121a"><style>
+<link rel="stylesheet" href="./design-review.css?v=20261118r1"><link rel="stylesheet" href="./mobile-pipeline.css?v=20261121permissoes"><link rel="stylesheet" href="./clientes-v2.css?v=20261121a">
+<link rel="stylesheet" href="./bancada-visual.css"><link rel="stylesheet" href="./oficina-piloto.css"><style>
+#makeRevision[hidden]{display:none!important}
+#printArea .p-visual-sheet{break-inside:avoid;margin:6mm 0;max-width:100%}
+#printArea .p-env-totals{break-inside:avoid;margin:4mm 0;padding:3mm 0;border-bottom:1px solid #dedbd7}
+#printArea .p-env-totals p{display:flex;justify-content:space-between;gap:1em;margin:1mm 0}
 @media screen{
 #orcamento .gs-voice-entry{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:4px 0 18px}
 #orcamento .gs-voice-entry span{color:#627174;font-size:12px}
@@ -203,14 +208,47 @@ td button{padding:7px 12px;min-height:34px}
 <div><label for="campaignTag">Código da campanha</label><input id="campaignTag" maxlength="70" autocomplete="off" placeholder="Ex.: granilar_teste10d"></div>
 <div><label for="creativeTag">Código do anúncio ou link</label><input id="creativeTag" maxlength="70" autocomplete="off" placeholder="Ex.: tradicao"></div>
 <div><label for="nextFollowup">Próximo contato (opcional)</label><input id="nextFollowup" type="date"><small class="muted">Lembrete visual no painel, sem envio automático.</small></div>
-</div><h3>Itens do projeto</h3><p class="section-help">Descreva as peças, materiais, medidas e o preço combinado. Informe o valor unitário de cada peça ou serviço. Para quantidades fracionadas, use vírgula: 1,5.</p><div id="items"></div><button class="light" id="addItem">+ Adicionar item</button><div class="grid four" style="margin-top:16px"><div><label>Frete (R$)</label><input id="shipping" type="text" inputmode="decimal" placeholder="0,00" value="0,00"></div><div><label>Desconto (R$)</label><input id="discount" type="text" inputmode="decimal" placeholder="0,00" value="0,00"></div><div><label>Status</label><select id="status"><option value="rascunho">Rascunho</option><option value="enviado">Enviado ao cliente</option><option value="em_negociacao">Em negociação</option><option value="sem_resposta">Aguardando retorno</option><option value="aprovado">Aprovado (sem confirmar venda)</option><option value="fechado">Venda fechada</option><option value="recusado">Não avançou / recusado</option></select></div><div><label>Forma e condições de pagamento</label><input id="paymentTerms" placeholder="Ex.: Pix à vista ou cartão em até 5x"></div><div><label for="validUntil">Validade da proposta</label><input id="validUntil" type="date" aria-label="Validade da proposta"><span class="muted">Opcional; aparece no PDF.</span></div><div><label for="deliveryTerms">Prazo de entrega / execução</label><input id="deliveryTerms" type="text" placeholder="Ex.: 20 dias úteis após aprovação"></div></div><div style="margin-top:12px"><label>Observações</label><textarea id="notes"></textarea></div><div class="summary-card" aria-live="polite"><div class="summary-line"><span>Subtotal das peças</span><strong id="subtotalItems">R$ 0,00</strong></div><div class="summary-line"><span>Frete</span><strong id="freightPreview">R$ 0,00</strong></div><div class="summary-line"><span>Desconto</span><strong id="discountPreview">− R$ 0,00</strong></div><div class="summary-line grand"><span>Valor final</span><span class="total" id="total">R$ 0,00</span></div></div><p class="inline-alert" id="discountAlert"></p><div class="actions"><button id="save">Salvar orçamento</button><button class="secondary" id="print">Visualizar / salvar PDF</button></div></section><section class="panel" id="historico"><div class="row"><h2>Orçamentos salvos</h2><button class="light" id="refresh">Atualizar</button></div><p class="section-help" id="historyCount">Orçamentos criados pela equipe, do mais recente ao mais antigo.</p><div class="history-tools gs-history-filters"><div><label for="searchQuotes">Buscar por cliente ou número</label><input id="searchQuotes" type="search" placeholder="Nome ou nº do orçamento"></div><div><label for="filterQuotes">Mostrar propostas</label><select id="filterQuotes"><option value="abertas">Em aberto</option><option value="todas">Todas</option><option value="sem_resposta">Aguardando retorno</option><option value="fechado">Vendas fechadas</option><option value="recusado">Não avançaram</option></select></div></div><div id="history" class="gs-quote-list" aria-live="polite"></div></section><section class="panel" id="clientes"><div class="row"><h2>Clientes</h2><button class="light" id="clearClient" type="button">Novo cliente</button></div><p class="gs-client-intro">Cada cliente tem sua própria ficha, com contatos e histórico de propostas. Cadastre novos clientes aqui ou deixe o sistema criar a ficha ao salvar um orçamento.</p><div class="grid"><div><label>Nome *</label><input id="customerName"></div><div><label>WhatsApp</label><input id="customerPhone"></div><div><label>E-mail</label><input id="customerEmail" type="email"></div><div><label>Endereço</label><input id="customerAddress"></div></div><div class="actions"><button id="saveClient" type="button">Salvar cliente</button></div><section id="clientProfile" class="gs-client-profile" hidden aria-label="Ficha e histórico do cliente"></section><div id="customers" class="gs-client-cards" aria-label="Fichas de clientes cadastrados"></div></section></div></main><div id="printArea"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script><script>
+</div><h3>Itens do projeto</h3><p class="section-help">Descreva as peças, materiais, medidas e o preço combinado. Informe o valor unitário de cada peça ou serviço. Para quantidades fracionadas, use vírgula: 1,5.</p><div id="items"></div><button class="light" id="addItem">+ Adicionar item</button><div class="grid four" style="margin-top:16px"><div><label>Frete (R$)</label><input id="shipping" type="text" inputmode="decimal" placeholder="0,00" value="0,00"></div><div><label>Desconto (R$)</label><input id="discount" type="text" inputmode="decimal" placeholder="0,00" value="0,00"></div><div><label>Status</label><select id="status"><option value="rascunho">Rascunho</option><option value="enviado">Enviado ao cliente</option><option value="em_negociacao">Em negociação</option><option value="sem_resposta">Aguardando retorno</option><option value="aprovado">Aprovado (sem confirmar venda)</option><option value="fechado">Venda fechada</option><option value="recusado">Não avançou / recusado</option></select></div><div><label>Forma e condições de pagamento</label><input id="paymentTerms" placeholder="Ex.: Pix à vista ou cartão em até 5x"></div><div><label for="validUntil">Validade da proposta</label><input id="validUntil" type="date" aria-label="Validade da proposta"><span class="muted">Opcional; aparece no PDF.</span></div><div><label for="deliveryTerms">Prazo de entrega / execução</label><input id="deliveryTerms" type="text" placeholder="Ex.: 20 dias úteis após aprovação"></div></div><div style="margin-top:12px"><label>Observações</label><textarea id="notes"></textarea></div><div class="summary-card" aria-live="polite"><div class="summary-line"><span>Subtotal das peças</span><strong id="subtotalItems">R$ 0,00</strong></div><div class="summary-line"><span>Frete</span><strong id="freightPreview">R$ 0,00</strong></div><div class="summary-line"><span>Desconto</span><strong id="discountPreview">− R$ 0,00</strong></div><div class="summary-line grand"><span>Valor final</span><span class="total" id="total">R$ 0,00</span></div></div><p class="inline-alert" id="discountAlert"></p><div class="actions"><button id="save">Salvar orçamento</button><button class="light" type="button" id="makeRevision" hidden>Preparar revisão com estas alterações</button><button class="secondary" id="print">Visualizar / salvar PDF</button></div></section><section class="panel" id="historico"><div class="row"><h2>Orçamentos salvos</h2><button class="light" id="refresh">Atualizar</button></div><p class="section-help" id="historyCount">Orçamentos criados pela equipe, do mais recente ao mais antigo.</p><div class="history-tools gs-history-filters"><div><label for="searchQuotes">Buscar por cliente ou número</label><input id="searchQuotes" type="search" placeholder="Nome ou nº do orçamento"></div><div><label for="filterQuotes">Mostrar propostas</label><select id="filterQuotes"><option value="abertas">Em aberto</option><option value="todas">Todas</option><option value="sem_resposta">Aguardando retorno</option><option value="fechado">Vendas fechadas</option><option value="recusado">Não avançaram</option></select></div></div><div id="history" class="gs-quote-list" aria-live="polite"></div></section><section class="panel" id="clientes"><div class="row"><h2>Clientes</h2><button class="light" id="clearClient" type="button">Novo cliente</button></div><p class="gs-client-intro">Cada cliente tem sua própria ficha, com contatos e histórico de propostas. Cadastre novos clientes aqui ou deixe o sistema criar a ficha ao salvar um orçamento.</p><div class="grid"><div><label>Nome *</label><input id="customerName"></div><div><label>WhatsApp</label><input id="customerPhone"></div><div><label>E-mail</label><input id="customerEmail" type="email"></div><div><label>Endereço</label><input id="customerAddress"></div></div><div class="actions"><button id="saveClient" type="button">Salvar cliente</button></div><section id="clientProfile" class="gs-client-profile" hidden aria-label="Ficha e histórico do cliente"></section><div id="customers" class="gs-client-cards" aria-label="Fichas de clientes cadastrados"></div></section></div></main><div id="printArea"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script><script>
 // Chave publica: pode estar no frontend. Nunca adicionar service_role ou secret aqui.
 window.GRANILAR_CONFIG = {
   supabaseUrl: 'https://jmkygdlfmgqnuyjpykva.supabase.co',
   supabasePublishableKey: 'sb_publishable_ui9t8tMFefRLBP0xrWCnIA_RpxhUy50'
 };
-</script><script>
+</script><script src="./bancada-visual.js"></script><script src="./oficina-piloto.js"></script><script>
 (()=>{'use strict';const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n||0),escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=x=>{if(typeof x==='number')return Number.isFinite(x)&&x>0?x:0;let s=String(x??'').trim().replace(/\s|R\$/gi,'').replace(/[^\d.,-]/g,'');if(!s)return 0;const comma=s.lastIndexOf(','),dot=s.lastIndexOf('.');if(comma>=0){if(comma>dot)s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'')}else if((s.match(/\./g)||[]).length>1)s=s.replace(/\./g,'');else if(/^\d{1,3}\.\d{3}$/.test(s))s=s.replace('.','');const n=Number(s);return Number.isFinite(n)&&n>0?n:0},toCents=x=>Math.round((num(x)+Number.EPSILON)*100),lineCents=(q,p)=>Math.round(num(q)*toCents(p)+Number.EPSILON),brInput=n=>num(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});let db,user,editing=null,quotes=[],clients=[],editingClient=null,recoveryMode=false;const RECOVERY_REDIRECT='https://granilarsulmarmoraria.com/orcamentos/';function msg(s){$('message').textContent=s}function renumberItems(){document.querySelectorAll("#items .item .item-index").forEach((e,i)=>e.textContent=String(i+1).padStart(2,"0"))}
+// A ficha comercial e a referência da revisão pertencem ao orçamento que abriu o formulário.
+let quoteAtOpen=null;
+let revisionSource=null;
+const originalProjects=new WeakMap();
+function hasVisualItem(quote){
+ return Array.isArray(quote?.items)&&quote.items.some(item=>item?.projeto_bancada);
+}
+function revisionOf(quote){
+ const source=quote?.items?.[0]?.revisao_de;
+ return source?.id && source.numero!=null ? {id:source.id,numero:source.numero} : null;
+}
+function projectForCard(card){
+ const original=originalProjects.get(card);
+ const visual=window.GranilarBancada;
+ if(!visual || (original && !visual.normalize(original)))return original || null;
+ return visual.read(card);
+}
+function projectProblem(quote,allowPending){
+ const visual=window.GranilarBancada;
+ const cards=[...$('items').children];
+ for(const [index,card] of cards.entries()){
+  const original=originalProjects.get(card);
+  if(original && (!visual || !visual.normalize(original)))return 'Reabra a página para carregar o desenho salvo do item '+(index+1)+'.';
+  const problem=visual?.validate(card);
+  if(problem)return 'Desenho do item '+(index+1)+'. '+problem;
+ }
+ return pendingProject(quote,allowPending);
+}
+function pendingProject(quote,allowPending){
+ if(allowPending)return '';
+ const index=quote.items.findIndex(item=>item.projeto_bancada && !(item.projeto_bancada.lengthMm>0 && item.projeto_bancada.depthMm>0));
+ return index<0?'':'Informe comprimento e profundidade do desenho no item '+(index+1)+'. Até a conferência dessas medidas, a proposta pode ser salva em rascunho.';
+}
 function itemTemplate(item={}){
   const e=document.createElement("div");e.className="item gs-project-item";
   const units=[["un","Peça / un."],["m²","Metro quadrado (m²)"],["m linear","Metro linear"],["serviço","Serviço"]];
@@ -232,19 +270,27 @@ function itemTemplate(item={}){
   e.querySelector(".remove").onclick=()=>{e.remove();renumberItems();calc()};
   e.querySelectorAll("input,select").forEach(input=>input.addEventListener("input",calc));
   e.querySelector(".price").addEventListener("blur",ev=>{ev.target.value=brInput(ev.target.value);calc()});
+  if(item.projeto_bancada)originalProjects.set(e,item.projeto_bancada);
+  window.GranilarBancada?.mount(e,item.projeto_bancada);
   $("items").append(e);renumberItems();calc();
 }
 function getItems(){
- return [...document.querySelectorAll("#items .item")].map(e=>({
-  description:e.querySelector(".desc").value.trim(),
-  details:e.querySelector(".detail").value.trim(),
-  material:e.querySelector(".material").value.trim(),
-  environment:e.querySelector(".environment").value.trim(),
-  finish:e.querySelector(".finish").value.trim(),
-  unit:e.querySelector(".item-unit").value,
-  quantity:num(e.querySelector(".qty").value),
-  price:num(e.querySelector(".price").value)
- })).filter(x=>x.description||x.details||x.material)
+ const items=[...document.querySelectorAll("#items .item")].map(e=>{
+  const project=projectForCard(e);
+  return {
+   description:e.querySelector(".desc").value.trim(),
+   details:e.querySelector(".detail").value.trim(),
+   material:e.querySelector(".material").value.trim(),
+   environment:e.querySelector(".environment").value.trim(),
+   finish:e.querySelector(".finish").value.trim(),
+   unit:e.querySelector(".item-unit").value,
+   quantity:num(e.querySelector(".qty").value),
+   price:num(e.querySelector(".price").value),
+   ...(project?{projeto_bancada:project}:{})
+  };
+ }).filter(item=>item.description||item.details||item.material||item.projeto_bancada);
+ if(revisionSource && items.length)items[0].revisao_de=revisionSource;
+ return items;
 }
 function calc(){
 let subtotalCents=0;
@@ -279,14 +325,14 @@ function applyAttribution(){
  msg.textContent='Origem reconhecida: campanha '+match.campaign+(match.creative?' · anúncio '+match.creative:'')+'. Clique em Salvar orçamento para registrar.';
 }
 function reset(){
- editing=null;$("formTitle").textContent="Novo orçamento";
+ editing=null;quoteAtOpen=null;revisionSource=null;$('makeRevision').hidden=true;$("formTitle").textContent="Novo orçamento";
  ["clientName","clientPhone","clientEmail","projectAddress","paymentTerms","notes","validUntil","deliveryTerms","leadSource","nextFollowup","attributionMessage","campaignTag","creativeTag"].forEach(k=>$(k).value="");$("attributionFeedback").textContent="";
  $("shipping").value="0,00";$("discount").value="0,00";$("status").value="rascunho";$("clientPicker").value="";
  $("items").replaceChildren();itemTemplate();msg("");
  if($("voicePanel")){voiceClear();voiceOpen(false);}
 }
 function data(){
- const current=editing?quotes.find(q=>q.id===editing):null;
+ const current=quoteAtOpen;
  const status=$("status").value;
  const campaign=normalizedTag($("campaignTag").value),creative=normalizedTag($("creativeTag").value);
  return {
@@ -313,6 +359,16 @@ function data(){
 }
 async function save(){
  const q=data();
+ const issue=projectProblem(q,q.status==='rascunho');
+ if(issue){msg(issue);return}
+ const source=quoteAtOpen;
+ const issued=source && (source.sent_at || quoteSentStages.includes(source.status));
+ if(issued && (hasVisualItem(source)||hasVisualItem(q)) && printableFingerprint(source)!==printableFingerprint(q)){
+  $('makeRevision').hidden=false;
+  msg('A proposta nº '+source.number+' já foi emitida. Para guardar as alterações com um novo número, prepare uma revisão e salve o rascunho.');
+  $('makeRevision').focus();return;
+ }
+ $('makeRevision').hidden=true;
  if($('campaignTag').value.trim()&&!normalizedTag($('campaignTag').value)){msg('Código de campanha inválido. Use apenas letras, números, _ e -, até 70 caracteres.');return}
  if($('creativeTag').value.trim()&&!normalizedTag($('creativeTag').value)){msg('Código de anúncio inválido. Use apenas letras, números, _ e -, até 70 caracteres.');return}
  if(!q.client_name){msg('Informe o nome do cliente.');return}
@@ -321,15 +377,22 @@ async function save(){
  const btn=$('save');btn.disabled=true;
  try{
   q.client_id=await resolveQuoteClient(q);
-  const result=editing?
-   await db.from('quotes').update(q).eq('id',editing).select().single():
-   await db.from('quotes').insert({...q,created_by:user.id}).select().single();
+  let result;
+  if(editing){
+   let update=db.from('quotes').update(q).eq('id',editing);
+   if(source?.updated_at)update=update.eq('updated_at',source.updated_at);
+   result=await update.select().maybeSingle();
+  }else{
+   result=await db.from('quotes').insert({...q,created_by:user.id}).select().single();
+  }
   if(result.error)throw result.error;
+  if(!result.data)throw Error('Outra sessão alterou esta proposta. Atualize o histórico e reabra o orçamento antes de salvar.');
   editing=result.data.id;
+  quoteAtOpen={...result.data};
   await Promise.all([load(),loadClients()]);
   $('clientPicker').value=q.client_id;
   $('formTitle').textContent='Editando orçamento #'+result.data.number;
-  msg('Orçamento salvo e vinculado à ficha permanente do cliente.');
+  msg(revisionSource?'Revisão nº '+result.data.number+' salva. Proposta de origem nº '+revisionSource.numero+'.':'Orçamento salvo e vinculado à ficha permanente do cliente.');
  }catch(e){msg('Não foi possível salvar: '+e.message)}
  finally{btn.disabled=false}
 }
@@ -407,6 +470,8 @@ function renderHistory(){
   const headline=makeQuoteElement('div','gs-quote-headline');
   headline.append(makeQuoteElement('span','gs-quote-number','ORÇAMENTO #'+q.number),makeQuoteElement('h3','gs-quote-client',q.client_name||'Cliente'));
   const stage=makeQuoteElement('span','gs-quote-stage gs-quote-stage-'+q.status,quoteStatusNames[q.status]||q.status);
+  const source=revisionOf(q);
+  if(source)headline.append(makeQuoteElement('small','', 'Revisão da proposta nº '+source.numero));
   header.append(headline,stage);
   const overview=makeQuoteElement('div','gs-quote-overview');
   const val=makeQuoteElement('div','gs-quote-data');
@@ -420,6 +485,11 @@ function renderHistory(){
   const edit=makeQuoteElement('button','secondary gs-quote-edit','Editar orçamento');edit.type='button';edit.onclick=()=>openQuote(q.id);
   const duplicate=makeQuoteElement('button','light gs-quote-duplicate','Duplicar');duplicate.type='button';duplicate.onclick=()=>duplicateQuote(q.id);
   actions.append(edit,duplicate);
+  if(hasVisualItem(q)&&window.GranilarOficina){
+   const measure=makeQuoteElement('button','light gs-measure-sheet','Ficha de medição');measure.type='button';
+   measure.onclick=()=>window.GranilarOficina.open(q);
+   actions.append(measure);
+  }
   const details=makeQuoteElement('details','gs-quote-move');
   const summary=makeQuoteElement('summary','','Movimentar proposta e registrar retorno');
   const form=makeQuoteElement('form','gs-quote-move-form');
@@ -441,6 +511,8 @@ function renderHistory(){
   form.addEventListener('submit',async event=>{
    event.preventDefault();
    const status=stageSelect.value, nextFollowup=dateInput.value||null,internalNote=noteInput.value.trim()||null;
+   const issue=pendingProject(q,status==='rascunho');
+   if(issue){result.dataset.state='error';result.textContent=issue;return}
    const oldNote=q.internal_note||null;
    if(status===q.status&&nextFollowup===(q.next_followup_on||null)&&internalNote===oldNote){
     result.dataset.state='info';result.textContent='Nenhuma alteração para salvar.';return;
@@ -488,7 +560,7 @@ window.dispatchEvent(new Event('granilar:quotes-updated'));
 }
 function openQuote(id){
  const q=quotes.find(x=>x.id===id);if(!q)return;
- editing=q.id;$("formTitle").textContent="Editando orçamento #"+q.number;
+ editing=q.id;quoteAtOpen={...q};revisionSource=revisionOf(q);$('makeRevision').hidden=true;$("formTitle").textContent="Editando orçamento #"+q.number;
  const fields={clientPicker:q.client_id||"",clientName:q.client_name,clientPhone:q.client_phone,clientEmail:q.client_email,projectAddress:q.project_address,paymentTerms:q.payment_terms,notes:q.notes,shipping:q.shipping,discount:q.discount,status:q.status,validUntil:q.valid_until||"",deliveryTerms:q.delivery_terms||"",leadSource:q.lead_source||"",campaignTag:q.utm_campaign||"",creativeTag:q.utm_content||"",nextFollowup:q.next_followup_on||""};
  Object.entries(fields).forEach(([k,v])=>$(k).value=(k==="shipping"||k==="discount")?brInput(v??0):(v??""));
  $("attributionMessage").value="";$("attributionFeedback").textContent="";$("items").replaceChildren();(q.items?.length?q.items:[{}]).forEach(itemTemplate);
@@ -496,9 +568,19 @@ function openQuote(id){
 }
 function duplicateQuote(id){
  const q=quotes.find(x=>x.id===id);if(!q)return;
- openQuote(id);editing=null;$("status").value="rascunho";$("leadSource").value="";$("campaignTag").value="";$("creativeTag").value="";$("attributionMessage").value="";$("attributionFeedback").textContent="";
+ openQuote(id);editing=null;quoteAtOpen=null;revisionSource=null;$("status").value="rascunho";$("leadSource").value="";$("campaignTag").value="";$("creativeTag").value="";$("attributionMessage").value="";$("attributionFeedback").textContent="";
  $("formTitle").textContent="Nova proposta — cópia do nº "+q.number;
  msg("Cópia preparada. Revise os valores e clique em Salvar para criar um novo número.");
+}
+function prepareRevision(){
+ if(!quoteAtOpen)return;
+ revisionSource={id:quoteAtOpen.id,numero:quoteAtOpen.number};
+ editing=null;quoteAtOpen=null;
+ $('status').value='rascunho';
+ $('makeRevision').hidden=true;
+ $('formTitle').textContent='Revisão da proposta nº '+revisionSource.numero;
+ msg('Confira as alterações e clique em Salvar orçamento para criar uma revisão vinculada à proposta nº '+revisionSource.numero+'.');
+ $('save').focus();
 }
 function fmtDateBR(value){
  if(!value)return "";
@@ -515,18 +597,21 @@ function printableFingerprint(q){
   items:(Array.isArray(q.items)?q.items:[]).map(i=>({
    description:t(i.description),details:t(i.details),material:t(i.material),
    environment:t(i.environment),finish:t(i.finish),unit:t(i.unit)||'un',
-   quantity:num(i.quantity),price:toCents(i.price)
+   quantity:num(i.quantity),price:toCents(i.price),
+   projeto_bancada:window.GranilarBancada?.normalize(i.projeto_bancada)||null
   }))
  })
 }
 function printQuote(){
  const q=data();
+ const issue=projectProblem(q,false);
+ if(issue){msg(issue);return}
  if(!q.client_name||!q.items.length||q.items.some(i=>!i.description||!['un','m²','m linear','serviço'].includes(i.unit)||i.quantity<=0||i.price<=0)){
   msg("Preencha o cliente e os itens com descrição, unidade, quantidade e valor para visualizar o PDF.");return;
  }
  const subtotalCents=q.items.reduce((s,i)=>s+lineCents(i.quantity,i.price),0);
  if(toCents(q.discount)>subtotalCents+toCents(q.shipping)){msg("O desconto não pode ultrapassar o total do orçamento.");return}
- const savedQuote=editing?quotes.find(x=>x.id===editing):null;
+ const savedQuote=editing?(quotes.find(x=>x.id===editing)||quoteAtOpen):null;
  const hasUnsavedChanges=Boolean(savedQuote&&printableFingerprint(savedQuote)!==printableFingerprint(q));
  const currentNumber=savedQuote&&!hasUnsavedChanges?savedQuote.number:null;
  if(hasUnsavedChanges)msg('Existem alterações não salvas. O documento será uma prévia sem número; salve o orçamento antes de enviar ao cliente.');
@@ -541,6 +626,19 @@ function printQuote(){
   ].filter(Boolean).join(" · ");
   return `<tr><td class="p-item"><span class="p-index">${String(index+1).padStart(2,"0")}</span><b>${escape(item.description)}</b><div class="p-item-meta">${info}</div></td><td>${escape(item.quantity.toLocaleString("pt-BR"))} ${escape(unitLabel[item.unit]||item.unit||"un.")}</td><td>${money(item.price)}</td><td class="p-right">${money(lineCents(item.quantity,item.price)/100)}</td></tr>`
  }).join("");
+ const drawings=q.items.map((item,index)=>{
+  if(!item.projeto_bancada)return '';
+  const preview=window.GranilarBancada.previewHTML(item.projeto_bancada);
+  return `<section class="p-visual-sheet"><h3>Prévia comercial · Item ${index+1} · ${escape(item.description)}</h3>${preview}</section>`;
+ }).join('');
+ const environments=new Map();
+ q.items.forEach(item=>{
+  const title=item.environment.trim()||'Sem ambiente informado';
+  const key=title.toLocaleLowerCase('pt-BR');
+  const group=environments.get(key)||{title,cents:0};
+  group.cents+=lineCents(item.quantity,item.price);environments.set(key,group);
+ });
+ const breakdown=environments.size>1?`<div class="p-env-totals"><div class="p-section-title">PEÇAS E SERVIÇOS POR AMBIENTE</div>${[...environments.values()].map(group=>`<p><span>${escape(group.title)}</span><strong>${money(group.cents/100)}</strong></p>`).join('')}</div>`:'';
  const meta=`<div class="p-meta"><div><span>PROPOSTA</span><strong>${currentNumber?"#"+escape(currentNumber):"Prévia sem número"}</strong></div><div><span>DATA DE EMISSÃO</span><strong>${new Date().toLocaleDateString("pt-BR")}</strong></div><div><span>VALIDADE</span><strong>${q.valid_until?fmtDateBR(q.valid_until):"A definir"}</strong></div></div>`;
  const terms=[
   `<div><span>FORMA DE PAGAMENTO</span><strong>${escape(q.payment_terms||"A combinar")}</strong></div>`,
@@ -558,9 +656,11 @@ function printQuote(){
    <div class="p-client-box"><div class="p-section-title">DADOS DO CLIENTE</div><div class="p-client-grid"><div><span>Cliente</span><strong>${escape(q.client_name)}</strong></div><div><span>WhatsApp</span><strong>${escape(q.client_phone||"—")}</strong></div><div><span>E-mail</span><strong>${escape(q.client_email||"—")}</strong></div><div><span>Endereço da obra</span><strong>${escape(q.project_address||"—")}</strong></div></div></div>
    <div class="p-section-title">DETALHAMENTO DO PROJETO</div>
    <table class="p-items"><thead><tr><th>PEÇA / DESCRIÇÃO</th><th>QTD. / UN.</th><th>VALOR UNITÁRIO</th><th>TOTAL</th></tr></thead><tbody>${parts}</tbody></table>
+   ${hasVisualItem(q)?breakdown:""}
    <div class="p-values"><div><span>Peças e serviços</span><strong>${money(subtotalCents/100)}</strong></div><div><span>Frete</span><strong>${money(q.shipping)}</strong></div><div><span>Desconto</span><strong>− ${money(q.discount)}</strong></div><div class="p-final"><span>VALOR TOTAL</span><strong>${money(total)}</strong></div></div>
    <div class="p-section-title">CONDIÇÕES DA PROPOSTA</div><div class="p-terms">${terms}</div>
    ${q.notes?`<div class="p-notes"><div class="p-section-title">OBSERVAÇÕES</div><p>${escape(q.notes)}</p></div>`:""}
+   ${drawings}
    <div class="p-footer"><div><strong>Granilar Sul Marmoraria</strong><br>Razão social: Renata Oliveira da Silva Marmoraria<br>CNPJ: 45.273.900/0001-40<br>Rua Giacomo Muttoni, 200 · Belém Velho · Porto Alegre/RS · CEP 91787-310</div><div>Granilar Sul<br>Qualidade, Compromisso, Confiança.</div></div>
  </div>`;
  const logo=$("printArea").querySelector(".p-logo");
@@ -827,7 +927,7 @@ async function saveClient(){
 }
 
 let voiceDraft=null,voiceRun=0;
-const voiceInstruction='Organize o orçamento de marmoraria que vou ditar em JSON puro, sem Markdown. Não invente preços, medidas, quantidades, material nem condições. Use somente os dados que eu informar. Estrutura: {"items":[{"description":"", "material":null,"environment":null,"details":null,"finish":null,"unit":null,"quantity":null,"price":null}],"shipping":null,"discount":null,"payment_terms":null,"delivery_terms":null,"notes":null,"missing":[]}. unit deve ser un, m², m linear ou serviço. Preço é unitário em reais, número JSON. Se eu informar claramente preço total de uma única peça ou serviço, use quantidade 1. Não confunda dimensões com quantidade cobrada. Se houver preço global de vários itens sem divisão, deixe os preços nulos e informe a pendência em missing; não rateie. Campos desconhecidos devem ser null. Não inclua nome, endereço, telefone, CPF ou e-mail do cliente. Responda com JSON para colar no sistema Granilar Sul.';
+const voiceInstruction='Organize o orçamento de marmoraria que vou ditar em JSON puro, sem Markdown. Não invente preços, medidas, quantidades, material nem condições. Use somente os dados que eu informar. Estrutura: {"items":[{"description":"", "material":null,"environment":null,"details":null,"finish":null,"unit":null,"quantity":null,"price":null}],"shipping":null,"discount":null,"payment_terms":null,"delivery_terms":null,"notes":null,"missing":[]}. unit deve ser un, m², m linear ou serviço. Preço é unitário em reais, número JSON. Se eu informar claramente preço total de uma única peça ou serviço, use quantidade 1. Não confunda dimensões com quantidade cobrada. Em details preserve as medidas ditadas, suas unidades, posição de cuba e cooktop e as bordas mencionadas. Se faltar a unidade, preserve o texto e sinalize em missing. Se houver preço global de vários itens sem divisão, deixe os preços nulos e informe a pendência em missing; não rateie. Campos desconhecidos devem ser null. Não inclua nome, endereço, telefone, CPF ou e-mail do cliente. Responda com JSON para colar no sistema Granilar Sul.';
 function voiceStatus(message,state='info'){$('voiceStatus').textContent=message;$('voiceStatus').dataset.state=state}
 function voiceClear(){
  voiceRun++;voiceDraft=null;$('voiceText').value='';$('voiceJson').value='';$('voiceReview').hidden=true;$('voicePreview').replaceChildren();$('voiceOrganize').disabled=false;voiceStatus('');
@@ -912,7 +1012,7 @@ function voiceApply(){
  if(draft.delivery_terms)$('deliveryTerms').value=draft.delivery_terms;
  if(draft.notes)$('notes').value=draft.notes;
  calc();voiceOpen(false);voiceClear();
- msg('Itens preenchidos. Confira os dados do cliente, unidade de cobrança, medidas e valores antes de salvar e gerar o PDF.');
+ msg('Itens preenchidos. Confira unidade de cobrança, medidas e valores. Para uma bancada reta, abra o desenho no item e aproveite as medidas ditadas.');
  $('clientName').scrollIntoView({behavior:'smooth',block:'center'});
 }
 $('voiceToggle').onclick=()=>voiceOpen($('voicePanel').hidden);
@@ -941,7 +1041,7 @@ $('recoveryForm').addEventListener('submit',async e=>{e.preventDefault();await c
 $('signIn').onclick=async()=>{const r=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(r.error){msg('Falha no login: '+r.error.message);return}msg('');await session()};$('signUp').onclick=async()=>{const email=$('email').value.trim(),password=$('password').value;if(!email||password.length<8){msg('Informe e-mail e senha com pelo menos 8 caracteres para criar um acesso.');return}const r=await db.auth.signUp({email,password});if(r.error){msg('Falha ao criar acesso: '+r.error.message);return}if(r.data.session)await db.auth.signOut();msg('Solicitação recebida. Confira o e-mail de confirmação; o acesso também depende da autorização da equipe.')};$('signOut').onclick=async()=>{voiceClear();voiceOpen(false);togglePasswordPanel(false);await db.auth.signOut();await session()};
 $('changePasswordToggle').onclick=()=>togglePasswordPanel($('passwordPanel').hidden);
 $('cancelPassword').onclick=()=>togglePasswordPanel(false);
-$('passwordForm').addEventListener('submit',async e=>{e.preventDefault();await changeCurrentPassword()});$('newQuote').onclick=reset;$('addItem').onclick=()=>itemTemplate();$('save').onclick=save;$('print').onclick=printQuote;$('refresh').onclick=async()=>{await Promise.all([load(),loadClients()])};$('clientPicker').onchange=()=>fillFromClient($('clientPicker').value);
+$('passwordForm').addEventListener('submit',async e=>{e.preventDefault();await changeCurrentPassword()});$('newQuote').onclick=reset;$('addItem').onclick=()=>itemTemplate();$('save').onclick=save;$('makeRevision').onclick=prepareRevision;$('print').onclick=printQuote;$('refresh').onclick=async()=>{await Promise.all([load(),loadClients()])};$('clientPicker').onchange=()=>fillFromClient($('clientPicker').value);
 $('clientName').addEventListener('input',()=>{
  const selected=$('clientPicker').value;if(!selected)return;
  const client=clients.find(c=>c.id===selected);
