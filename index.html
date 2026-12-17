@@ -408,4 +408,12 @@ for(const stone of stones.children){
  for(const item of stones.children){const b=item.querySelector('button');b.disabled=selected.size===2&&!selected.has(item);b.setAttribute('aria-pressed',String(selected.has(item)));b.textContent=selected.has(item)?'Remover da comparação':'Comparar'}
  };
 }
-</script></body></html>
+</script><!-- Botão flutuante de atendimento Granilar Sul — colar antes de </body> no index.html -->
+<a href="/atendimento.html" aria-label="Atendimento e orçamento Granilar Sul"
+   style="position:fixed;right:16px;bottom:16px;z-index:9999;background:#e10600;color:#fff;
+          font:700 15px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+          padding:13px 18px;border-radius:999px;text-decoration:none;
+          box-shadow:0 8px 24px rgba(0,0,0,.28)">
+  Pedir orçamento
+</a>
+</body></html>
