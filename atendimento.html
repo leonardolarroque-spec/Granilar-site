@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atendimento Granilar Sul</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#111;color:#111}
+  .wrap{max-width:480px;margin:0 auto;min-height:100dvh;background:#f7f7f8;display:flex;flex-direction:column}
+  header{background:#0b0b0c;color:#fff;padding:18px 20px;border-bottom:4px solid #e10600}
+  header .brand{font-weight:800;letter-spacing:.04em;font-size:20px} header .brand span{color:#e10600}
+  header p{margin:4px 0 0;color:#c9ccd1;font-size:13px}
+  #chat{flex:1;overflow:auto;padding:18px 14px;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:86%;padding:11px 13px;border-radius:16px;line-height:1.45;font-size:15px;white-space:pre-wrap}
+  .bot{background:#fff;border:1px solid #e3e5e8;border-bottom-left-radius:4px;align-self:flex-start}
+  .user{background:#e10600;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px}
+  .quick button{border:1px solid #111;background:#fff;border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+  .quick button:hover{background:#111;color:#fff}
+  form{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid #e3e5e8}
+  input{flex:1;border:1px solid #cfd3d8;border-radius:999px;padding:12px 14px;font-size:15px;outline:none}
+  input:focus{border-color:#e10600}
+  form button{background:#e10600;color:#fff;border:0;border-radius:999px;padding:0 18px;font-weight:700;cursor:pointer}
+  .cta{display:block;text-align:center;background:#128c4a;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:13px;margin:4px 14px 14px}
+  .note{font-size:12px;color:#6b7078;text-align:center;padding:0 18px 14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">GRANILAR <span>SUL</span></div>
+    <p>Assistente virtual · 28 anos de tradição · Qualidade, Compromisso, Confiança</p>
+  </header>
+  <main id="chat" aria-live="polite"></main>
+  <div class="quick" id="quick"></div>
+  <div id="action"></div>
+  <form id="form">
+    <input id="input" autocomplete="off" placeholder="Digite sua resposta...">
+    <button type="submit">Enviar</button>
+  </form>
+  <div class="note">Preço, prazo e condições são confirmados pela equipe.</div>
+</div>
+<script>
+const WHATSAPP = "5551993099097";
+const chat = document.getElementById("chat");
+const quick = document.getElementById("quick");
+const action = document.getElementById("action");
+const form = document.getElementById("form");
+const input = document.getElementById("input");
+const lead = {};
+let step = 0;
+
+const steps = [
+  {key:"ambiente", q:"Olá! Seja bem-vindo(a) à Granilar Sul. Sou a assistente virtual da equipe.\n\nVocê está buscando orçamento para qual ambiente?", options:["Cozinha","Banheiro","Área gourmet","Lavanderia","Outro ambiente"]},
+  {key:"medidas", q:"Perfeito. Quais são as medidas aproximadas da peça? Pode ser algo como 2,40 x 0,60 m. Se ainda não souber, escreva “não sei”.", options:["Ainda não sei as medidas"]},
+  {key:"pedra", q:"Você já tem uma pedra ou cor em mente? Trabalhamos com granito, mármore e quartzo.", options:["Granito preto","Pedra clara","Quartzo","Quero sugestões da equipe"]},
+  {key:"cidade", q:"Em qual cidade e bairro fica o projeto? Atendemos Porto Alegre e região metropolitana."},
+  {key:"prazo", q:"E como está o andamento: a obra já começou ou você ainda está planejando?", options:["Obra em andamento","Ainda planejando","Preciso com urgência"]},
+  {key:"nome", q:"Para deixar seu pedido organizado para a equipe, qual é o seu nome?"}
+];
+
+function add(text, who="bot"){
+  const div=document.createElement("div");
+  div.className="msg "+who;
+  div.textContent=text;
+  chat.appendChild(div);
+  chat.scrollTop=chat.scrollHeight;
+}
+function showQuick(options=[]){
+  quick.innerHTML="";
+  options.forEach(label=>{
+    const b=document.createElement("button");
+    b.type="button"; b.textContent=label;
+    b.onclick=()=>answer(label);
+    quick.appendChild(b);
+  });
+}
+function ask(){
+  if(step>=steps.length) return finish();
+  add(steps[step].q);
+  showQuick(steps[step].options||[]);
+  input.focus();
+}
+function answer(text){
+  const value=(text||"").trim();
+  if(!value) return;
+  add(value,"user");
+  lead[steps[step].key]=value;
+  step++;
+  input.value="";
+  setTimeout(ask,250);
+}
+function finish(){
+  showQuick([]);
+  const resumo =
+`Olá, Granilar Sul! Vim pelo site e quero um orçamento.
+
+Nome: ${lead.nome||""}
+Ambiente: ${lead.ambiente||""}
+Medidas aproximadas: ${lead.medidas||""}
+Pedra/cor desejada: ${lead.pedra||""}
+Cidade/bairro: ${lead.cidade||""}
+Andamento/prazo: ${lead.prazo||""}`;
+  add(`Perfeito, ${lead.nome||""}. Deixei seu projeto organizado:\n\n• Ambiente: ${lead.ambiente}\n• Medidas: ${lead.medidas}\n• Pedra/cor: ${lead.pedra}\n• Cidade/bairro: ${lead.cidade}\n• Andamento: ${lead.prazo}\n\nAgora é só enviar esse resumo para a equipe no WhatsApp. Se tiver foto do ambiente ou projeto, envie na conversa que ajuda bastante.`);
+  const a=document.createElement("a");
+  a.className="cta";
+  a.target="_blank"; a.rel="noopener";
+  a.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(resumo);
+  a.textContent="Enviar para a equipe no WhatsApp";
+  action.appendChild(a);
+  form.style.display="none";
+}
+form.addEventListener("submit",e=>{e.preventDefault();answer(input.value);});
+ask();
+</script>
+</body>
+</html>
